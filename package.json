@@ -1,0 +1,10 @@
+{
+  "name": "ffxiv-crafting-rotation-optimizer-webapp",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.html",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {}
+}

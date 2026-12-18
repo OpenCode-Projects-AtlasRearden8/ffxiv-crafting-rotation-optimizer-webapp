@@ -4,7 +4,7 @@ export const ACTION_DEFINITIONS = {
   'Basic Touch': { id: 'basic_touch', cp: 18, dur: 10, pmul: 0, qmul: 1, chance: 1, iqAdd: 0, iqUse: false },
   'Rapid Touch': { id: 'rapid_touch', cp: 28, dur: 10, pmul: 0, qmul: 1.5, chance: 0.7, iqAdd: 0, iqUse: false },
   'Inward Focus': { id: 'inward_focus', cp: 100, dur: 0, pmul: 0, qmul: 0, chance: 1, iqAdd: 3, iqUse: false },
-  'Byregot's Blow': { id: 'byregots_blow', cp: 36, dur: 10, pmul: 0, qmul: 0, chance: 1, iqAdd: 0, iqUse: true },
+  'Byregot\'s Blow': { id: 'byregots_blow', cp: 36, dur: 10, pmul: 0, qmul: 0, chance: 1, iqAdd: 0, iqUse: true },
 };
 
 export const ACTION_LIST = Object.keys(ACTION_DEFINITIONS);
