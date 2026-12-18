@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FFXIV Crafting Macro Rotation Optimizer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>FFXIV Crafting Macro Rotation Optimizer</h1>
+    <p class="help">Local-first static tool for simulating and comparing crafting rotations. No CDN, no game assets. Fan tool by Asdale Dynamics, LLC.</p>
+  </header>
+
+  <main class="container">
+    <section class="panel" aria-labelledby="item-heading">
+      <div class="panel-header">
+        <h2 id="item-heading">Item Settings</h2>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="item-max-progress">Max Progress</label>
+          <input type="number" id="item-max-progress" min="1" value="1850" step="1">
+          <small>Recipe progress target (e.g., 1850 for lvl 80 gear)</small>
+        </div>
+        <div class="field">
+          <label for="item-max-quality">Max Quality</label>
+          <input type="number" id="item-max-quality" min="1" value="1200" step="1">
+          <small>Recipe quality target (e.g., 1200 for lvl 80 gear)</small>
+        </div>
+      </div>
+      <div class="field">
+        <label for="item-max-durability">Max Durability</label>
+        <input type="number" id="item-max-durability" min="1" value="80" step="1">
+        <small>Starting durability (e.g., 80 for lvl 80 gear)</small>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="stats-heading">
+      <div class="panel-header">
+        <h2 id="stats-heading">Crafter Stats</h2>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="stat-craftsmanship">Craftsmanship</label>
+          <input type="number" id="stat-craftsmanship" min="0" value="250" step="1">
+          <small>Affects progress per synthesis action</small>
+        </div>
+        <div class="field">
+          <label for="stat-control">Control</label>
+          <input type="number" id="stat-control" min="0" value="250" step="1">
+          <small>Affects quality per touch action</small>
+        </div>
+      </div>
+      <div class="field">
+        <label for="stat-cp">CP (Crafting Points)</label>
+        <input type="number" id="stat-cp" min="0" value="200" step="1">
+        <small>Total CP available for actions</small>
+      </div>
+      <div class="field">
+        <label for="reliability-target">Reliability Target (%)</label>
+        <input type="number" id="reliability-target" min="0" max="100" value="90" step="1">
+        <small>Minimum action success rate to consider rotation reliable</small>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="rot-a-heading" style="grid-column: 1 / -1;">
+      <div class="panel-header">
+        <h2 id="rot-a-heading">Rotation A</h2>
+      </div>
+      <div class="actions-grid" id="palette-a" role="group" aria-label="Add actions to Rotation A"></div>
+      <div class="rotation-list" id="rotation-a-list" role="list" aria-label="Rotation A actions"></div>
+      <div class="btn-group" style="margin-top: 0.75rem;">
+        <button type="button" class="btn btn-primary" id="simulate-a">Simulate A</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="rot-b-heading" style="grid-column: 1 / -1;">
+      <div class="panel-header">
+        <h2 id="rot-b-heading">Rotation B</h2>
+      </div>
+      <div class="actions-grid" id="palette-b" role="group" aria-label="Add actions to Rotation B"></div>
+      <div class="rotation-list" id="rotation-b-list" role="list" aria-label="Rotation B actions"></div>
+      <div class="btn-group" style="margin-top: 0.75rem;">
+        <button type="button" class="btn btn-primary" id="simulate-b">Simulate B</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="compare-heading" style="grid-column: 1 / -1;">
+      <div class="panel-header">
+        <h2 id="compare-heading">Comparison</h2>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn btn-primary" id="compare-btn">Compare Rotations</button>
+        <button type="button" class="btn btn-secondary" id="reset-btn">Reset to Defaults</button>
+      </div>
+      <div class="results" style="margin-top: 1rem;">
+        <div id="result-a" class="result-card" aria-live="polite"></div>
+        <div id="result-b" class="result-card" aria-live="polite"></div>
+        <div id="compare-results" class="compare-results" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="presets-heading" style="grid-column: 1 / -1;">
+      <div class="panel-header">
+        <h2 id="presets-heading">Presets</h2>
+      </div>
+      <div class="btn-group" style="margin-bottom: 0.75rem;">
+        <button type="button" class="btn btn-primary" id="save-preset-btn">Save Preset</button>
+        <button type="button" class="btn btn-secondary" id="export-btn">Export All (JSON)</button>
+        <label class="btn btn-secondary">
+          Import JSON <input type="file" id="import-file" accept=".json" class="visually-hidden">
+        </label>
+      </div>
+      <div class="preset-list" id="preset-list" role="list" aria-label="Saved presets"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>FFXIV Crafting Macro Rotation Optimizer — Fan tool, no game assets or CDN. <br>Copyright (c) 2026 Asdale Dynamics, LLC. MIT License.</p>
+  </footer>
+
+  <script type="module">
+    import './js/ui.js';
+  </script>
+</body>
+</html>
